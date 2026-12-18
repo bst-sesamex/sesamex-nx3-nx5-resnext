@@ -1,0 +1,333 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-resnext
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: pytorch/vision (torchvision)
+    url: https://github.com/pytorch/vision
+    license: BSD-3-Clause
+  - component: Training data
+    source: ImageNet-1k (non-commercial research use)
+    url: https://image-net.org/download
+    license: Non-commercial research
+conversion_inputs:
+  included:
+  - path: conversion/assets/resnext101_32x8d/resnext101_32x8d-110c445d.pth
+    size: 356173021
+    sha256: 110c445dd97f9f44b568bef777a0504979acbc9eff3fbd4534af59a1f5517d20
+  - path: conversion/assets/resnext101_32x8d/resnext101_32x8d.onnx
+    size: 354850887
+    sha256: 15cafc138136a60f5023a5e6a87de32f7f6dac4dde1ae2a743d8c5310b2a9317
+  - path: conversion/assets/resnext101_64x4d/resnext101_64x4d-173b62eb.pth
+    size: 334828765
+    sha256: 173b62ebc5569ff09558f48a4bdb91189910820e53817114d715f1a965d0f380
+  - path: conversion/assets/resnext101_64x4d/resnext101_64x4d.onnx
+    size: 333506631
+    sha256: 3eef47ff7dbdcc8086781ae0dad2bf792789589da4a8cdd5cfe94f711a317fbc
+  - path: conversion/assets/resnext50_32x4d_v1/resnext50_32x4d-7cdf4587.pth
+    size: 100441675
+    sha256: 7cdf458735e4f17e63e904909f785cffa00b8789e74d320eac9f122247aaf754
+  - path: conversion/assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx
+    size: 100025240
+    sha256: 52d8ba3c72b659ba030e02e0e642582207d5182eb492b37822971a725290aef0
+  - path: conversion/assets/resnext50_32x4d_v2/resnext50_32x4d-1a0047aa.pth
+    size: 100488385
+    sha256: 1a0047aaa8b5f4685983624fae23f335fb44c300dd448d80ed9ed34ba584546d
+  - path: conversion/assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx
+    size: 100025240
+    sha256: f603fe0ded9253f150d3564cfca53ac4014c7ff9250a92087d0c9e9ae3a59546
+  not_included: []
+tasks:
+  classify:
+  - resnext101_32x8d
+  - resnext101_64x4d
+  - resnext50_32x4d_v1
+  - resnext50_32x4d_v2
+models:
+  resnext101_32x8d:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnext101_32x8d-a1000
+          stage: null
+          path: model/a1000/resnext101_32x8d-a1000
+          config: conversion/configs/a1000/resnext101_32x8d-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnext101_32x8d-a1000/classify.md
+          model_uid: 503836094
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 89621390
+          files:
+            resnext101_32x8d.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext101_32x8d.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext101_32x8d.meta: 6452aeff24b510933698bd927e6e2a65b6d20903cc90d275e3cb573ddc144e7b
+            resnext101_32x8d.sdag.bin: 8845dc9cc65a5dcb318df012971702d0dc3c1f81b944d2d08aa078404b606d6d
+            weights.bin: c63c40e6671fc536fbccef0dc1f51c5c5401a8be56583e408bff9a3c706017c2
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnext101_32x8d-c1200
+          stage: null
+          path: model/c1200/resnext101_32x8d-c1200
+          config: conversion/configs/c1200/resnext101_32x8d-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnext101_32x8d-c1200/classify.md
+          model_uid: 1759022418
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 89621581
+          files:
+            resnext101_32x8d.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext101_32x8d.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext101_32x8d.meta: 1be685f00b026ec18860650c32c38566ecc85d0726449acc496b8c14276e7a8b
+            resnext101_32x8d.sdag.bin: 9041cc61e549d54554d5b1414e5afa5366e2b3721aff70bfa65a1ffcc1ce124c
+            weights.bin: 083adca49c3d3911c7802a4ab6f196e65de7753200dcf4d1ba71d237f5da6d00
+          board_status: supported
+  resnext101_64x4d:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnext101_64x4d-a1000
+          stage: null
+          path: model/a1000/resnext101_64x4d-a1000
+          config: conversion/configs/a1000/resnext101_64x4d-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnext101_64x4d-a1000/classify.md
+          model_uid: 2044413222
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 84476559
+          files:
+            resnext101_64x4d.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext101_64x4d.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext101_64x4d.meta: 510cdd53520a5b21fc7bf13d43e0246d497902184c541ce93ee3d2e9bbf02aa0
+            resnext101_64x4d.sdag.bin: d666735e7d82c7ac25e617c50afc4ffa9b14273080b43fa8c0190adbcc927cc9
+            weights.bin: b3479445f0e44962450648922c200f514552101011343b5febefa720b479c13c
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnext101_64x4d-c1200
+          stage: null
+          path: model/c1200/resnext101_64x4d-c1200
+          config: conversion/configs/c1200/resnext101_64x4d-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnext101_64x4d-c1200/classify.md
+          model_uid: 2976462376
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 84476749
+          files:
+            resnext101_64x4d.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext101_64x4d.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext101_64x4d.meta: 8b4fab5ad0df48bf872fdf259b131d666ce7ffd67b770ce69557facc0f964ca2
+            resnext101_64x4d.sdag.bin: 4930717ac3657496f456750b8f1605919458106bd90a1171c6d5e8143e3f62a6
+            weights.bin: 128f4b4039be03b70745a44273f6e2d1b06362767e05dde2a5e489835e2d2d07
+          board_status: supported
+  resnext50_32x4d_v1:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnext50_32x4d_v1-a1000
+          stage: null
+          path: model/a1000/resnext50_32x4d_v1-a1000
+          config: conversion/configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnext50_32x4d_v1-a1000/classify.md
+          model_uid: 1063683843
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 25533070
+          files:
+            resnext50_32x4d_v1.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext50_32x4d_v1.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext50_32x4d_v1.meta: 23b4bb6b1a1ccb34b0c18cca6c8d90be986387db6a491a1144dbb4bc0cf5c81c
+            resnext50_32x4d_v1.sdag.bin: c12b55b490de667dd7c5ff47ab8a040116596deba852960d660a4b5ca3fe3f79
+            weights.bin: 85a550bdf817040eac065017dd32514a9d8f47b39d47fbdcfc7e0b1a45390fa4
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnext50_32x4d_v1-c1200
+          stage: null
+          path: model/c1200/resnext50_32x4d_v1-c1200
+          config: conversion/configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnext50_32x4d_v1-c1200/classify.md
+          model_uid: 2231691888
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 25533260
+          files:
+            resnext50_32x4d_v1.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext50_32x4d_v1.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext50_32x4d_v1.meta: c82c4e4d0007043f3148c5f1261867ee7a4403ee1cec330d96e9b6142efac991
+            resnext50_32x4d_v1.sdag.bin: b44204abc49c1c45401aeb5f13d90276d0ae1e6ccb5e85cd48d7f36929d32e40
+            weights.bin: 0d697e6628f9698a4bdea75ff0016e033d021c691a2dbfd618b0f028cc279041
+          board_status: supported
+  resnext50_32x4d_v2:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnext50_32x4d_v2-a1000
+          stage: null
+          path: model/a1000/resnext50_32x4d_v2-a1000
+          config: conversion/configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnext50_32x4d_v2-a1000/classify.md
+          model_uid: 990699566
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 25533070
+          files:
+            resnext50_32x4d_v2.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext50_32x4d_v2.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext50_32x4d_v2.meta: 6d9fd5707a3e872e9d8e0184070088b03cee8feba6d7c18e936f7e63bb6a2d16
+            resnext50_32x4d_v2.sdag.bin: e5eaad8dc5dc69d42a239cea09766b75222b475a8dd6f1c9c77721dbd39a4ddc
+            weights.bin: 9c71a24d8fa5e2b1b160353ecf58b3013a5450e6b2ea4706fc2815c07d68292e
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnext50_32x4d_v2-c1200
+          stage: null
+          path: model/c1200/resnext50_32x4d_v2-c1200
+          config: conversion/configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnext50_32x4d_v2-c1200/classify.md
+          model_uid: 1252141469
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 25533261
+          files:
+            resnext50_32x4d_v2.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnext50_32x4d_v2.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnext50_32x4d_v2.meta: 7dd09cec957b2021a6b8a3cea579392194004c9416d85a9a7ef2b33c4bebe929
+            resnext50_32x4d_v2.sdag.bin: 07608ef404df44a238cd3534fbb75ed7e68791ab6b9c0f7e7280859d9018a815
+            weights.bin: 9209ea21d53c00f42731e5e0f9e82dcac9e4b17042fe850f1e1362886adac92d
+          board_status: supported

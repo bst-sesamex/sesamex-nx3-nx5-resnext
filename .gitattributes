@@ -1,0 +1,4 @@
+conversion/assets/resnext101_32x8d/resnext101_32x8d-110c445d.pth filter=lfs diff=lfs merge=lfs -text
+conversion/assets/resnext101_32x8d/resnext101_32x8d.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/resnext101_64x4d/resnext101_64x4d-173b62eb.pth filter=lfs diff=lfs merge=lfs -text
+conversion/assets/resnext101_64x4d/resnext101_64x4d.onnx filter=lfs diff=lfs merge=lfs -text

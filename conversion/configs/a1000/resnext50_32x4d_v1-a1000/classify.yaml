@@ -1,0 +1,38 @@
+# BSTNNX 8.3.1 compile config for model/a1000/resnext50_32x4d_v1-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml
+# resnext50_32x4d_v1 for A1000B0 (BSTNNX 8.3.1) -> model/a1000/resnext50_32x4d_v1-a1000/
+# ONNX: python3 export_onnx_cls.py --weights <torchvision resnext50_32x4d-7cdf4587.pth (IMAGENET1K_V1)> --out assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx
+#   (ImageNet mean/std and 256/255 are folded into the ONNX; input is uint8 / 256).
+# Calibration: 100 ImageNet val images (calibration_list.txt), 224x224 BGR PNG from
+#   prep_calib_images.py --list calibration_list.txt --images <val> --out calibration_images/resnext50_32x4d_v1
+# Quantization: minmax calibration, accuracy_level 1.
+# Board input is BGR planar uint8; the input stage converts to RGB and scales by 1/256.
+model_path: ./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx
+model_name: resnext50_32x4d_v1
+result_dir: ./output/resnext50_32x4d_v1
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: images
+    data_reader_method: image_folder_data_reader
+    input_data_set_path: ./calibration_images/resnext50_32x4d_v1
+    image_process_config:
+      source_image_format: BGR
+      target_image_format: RGB
+      mean:
+      - 0.0
+      - 0.0
+      - 0.0
+      scale:
+      - 0.00390625
+      - 0.00390625
+      - 0.00390625
+  size_limit: 100
+  accuracy_level: 1
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2
