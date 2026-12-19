@@ -2,9 +2,9 @@
 
 # ResNeXt
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-ResNeXt ImageNet-1k 图像分类：ResNeXt-50 32x4d（v1 / v2 权重）、ResNeXt-101 32x8d、ResNeXt-101 64x4d。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+ResNeXt ImageNet-1k 图像分类：ResNeXt-50 32x4d（v1 / v2 权重）、ResNeXt-101 32x8d、ResNeXt-101 64x4d。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -26,7 +26,7 @@ ResNeXt ImageNet-1k 图像分类：ResNeXt-50 32x4d（v1 / v2 权重）、ResNeX
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `resnext101_32x8d` | 图像分类 | 1x3x224x224 | 1 | [80.15](benchmarks/a1000/resnext101_32x8d-a1000/classify.md) | [142.26](benchmarks/c1200/resnext101_32x8d-c1200/classify.md) |
 | `resnext101_64x4d` | 图像分类 | 1x3x224x224 | 1 | [82.70](benchmarks/a1000/resnext101_64x4d-a1000/classify.md) | [147.16](benchmarks/c1200/resnext101_64x4d-c1200/classify.md) |
@@ -37,7 +37,7 @@ ResNeXt ImageNet-1k 图像分类：ResNeXt-50 32x4d（v1 / v2 权重）、ResNeX
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `resnext101_32x8d` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 74.0 / 92.0 | 74.0 / 92.0 | 74.0 / 92.0 |
 | `resnext101_64x4d` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 78.0 / 94.0 | 78.0 / 94.0 | 78.0 / 94.0 |
@@ -48,16 +48,16 @@ INT8 结果为板端实测；FP32 参考为浮点 ONNX 模型在 ONNX Runtime �
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `resnext101_32x8d` | `resnext101_32x8d-a1000` | 85.5 MiB | [1](conversion/configs/a1000/resnext101_32x8d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_32x8d-a1000/classify.md) |
-| C1200 | `resnext101_32x8d` | `resnext101_32x8d-c1200` | 85.5 MiB | [1](conversion/configs/c1200/resnext101_32x8d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_32x8d-c1200/classify.md) |
-| A1000 | `resnext101_64x4d` | `resnext101_64x4d-a1000` | 80.6 MiB | [1](conversion/configs/a1000/resnext101_64x4d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_64x4d-a1000/classify.md) |
-| C1200 | `resnext101_64x4d` | `resnext101_64x4d-c1200` | 80.6 MiB | [1](conversion/configs/c1200/resnext101_64x4d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_64x4d-c1200/classify.md) |
-| A1000 | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v1-a1000/classify.md) |
-| C1200 | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v1-c1200/classify.md) |
-| A1000 | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v2-a1000/classify.md) |
-| C1200 | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v2-c1200/classify.md) |
+| NX-3000-D008-M | `resnext101_32x8d` | `resnext101_32x8d-a1000` | 85.5 MiB | [1](conversion/configs/a1000/resnext101_32x8d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_32x8d-a1000/classify.md) |
+| NX-5000-D016-M | `resnext101_32x8d` | `resnext101_32x8d-c1200` | 85.5 MiB | [1](conversion/configs/c1200/resnext101_32x8d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_32x8d-c1200/classify.md) |
+| NX-3000-D008-M | `resnext101_64x4d` | `resnext101_64x4d-a1000` | 80.6 MiB | [1](conversion/configs/a1000/resnext101_64x4d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_64x4d-a1000/classify.md) |
+| NX-5000-D016-M | `resnext101_64x4d` | `resnext101_64x4d-c1200` | 80.6 MiB | [1](conversion/configs/c1200/resnext101_64x4d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_64x4d-c1200/classify.md) |
+| NX-3000-D008-M | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v1-a1000/classify.md) |
+| NX-5000-D016-M | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v1-c1200/classify.md) |
+| NX-3000-D008-M | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v2-a1000/classify.md) |
+| NX-5000-D016-M | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v2-c1200/classify.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -89,7 +89,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 resnext101_32x8d
 sh tools/run.sh resnext101_32x8d --chip c1200

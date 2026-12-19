@@ -32,16 +32,16 @@ Paths in the scripts and configs are relative to `conversion/`; the export scrip
 
 ## Configs
 
-| Chip | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `resnext101_32x8d-a1000` | [configs/a1000/resnext101_32x8d-a1000/classify.yaml](configs/a1000/resnext101_32x8d-a1000/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | yes | images `./calibration_images/resnext101_32x8d` |
-| C1200 | `resnext101_32x8d-c1200` | [configs/c1200/resnext101_32x8d-c1200/classify.yaml](configs/c1200/resnext101_32x8d-c1200/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | yes | images `./calibration_images/resnext101_32x8d` |
-| A1000 | `resnext101_64x4d-a1000` | [configs/a1000/resnext101_64x4d-a1000/classify.yaml](configs/a1000/resnext101_64x4d-a1000/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | yes | images `./calibration_images/resnext101_64x4d` |
-| C1200 | `resnext101_64x4d-c1200` | [configs/c1200/resnext101_64x4d-c1200/classify.yaml](configs/c1200/resnext101_64x4d-c1200/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | yes | images `./calibration_images/resnext101_64x4d` |
-| A1000 | `resnext50_32x4d_v1-a1000` | [configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | yes | images `./calibration_images/resnext50_32x4d_v1` |
-| C1200 | `resnext50_32x4d_v1-c1200` | [configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | yes | images `./calibration_images/resnext50_32x4d_v1` |
-| A1000 | `resnext50_32x4d_v2-a1000` | [configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | yes | images `./calibration_images/resnext50_32x4d_v2` |
-| C1200 | `resnext50_32x4d_v2-c1200` | [configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | yes | images `./calibration_images/resnext50_32x4d_v2` |
+| NX-3000-D008-M | `resnext101_32x8d-a1000` | [configs/a1000/resnext101_32x8d-a1000/classify.yaml](configs/a1000/resnext101_32x8d-a1000/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | yes | images `./calibration_images/resnext101_32x8d` |
+| NX-5000-D016-M | `resnext101_32x8d-c1200` | [configs/c1200/resnext101_32x8d-c1200/classify.yaml](configs/c1200/resnext101_32x8d-c1200/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | yes | images `./calibration_images/resnext101_32x8d` |
+| NX-3000-D008-M | `resnext101_64x4d-a1000` | [configs/a1000/resnext101_64x4d-a1000/classify.yaml](configs/a1000/resnext101_64x4d-a1000/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | yes | images `./calibration_images/resnext101_64x4d` |
+| NX-5000-D016-M | `resnext101_64x4d-c1200` | [configs/c1200/resnext101_64x4d-c1200/classify.yaml](configs/c1200/resnext101_64x4d-c1200/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | yes | images `./calibration_images/resnext101_64x4d` |
+| NX-3000-D008-M | `resnext50_32x4d_v1-a1000` | [configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | yes | images `./calibration_images/resnext50_32x4d_v1` |
+| NX-5000-D016-M | `resnext50_32x4d_v1-c1200` | [configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | yes | images `./calibration_images/resnext50_32x4d_v1` |
+| NX-3000-D008-M | `resnext50_32x4d_v2-a1000` | [configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | yes | images `./calibration_images/resnext50_32x4d_v2` |
+| NX-5000-D016-M | `resnext50_32x4d_v2-c1200` | [configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | yes | images `./calibration_images/resnext50_32x4d_v2` |
 
 ## Input format
 

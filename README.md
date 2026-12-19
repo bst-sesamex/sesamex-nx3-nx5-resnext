@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # ResNeXt
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-ImageNet-1k image classification with ResNeXt-50 (32x4d, v1 and v2 weights), ResNeXt-101 32x8d and ResNeXt-101 64x4d. The models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+ImageNet-1k image classification with ResNeXt-50 (32x4d, v1 and v2 weights), ResNeXt-101 32x8d and ResNeXt-101 64x4d. The models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -26,7 +26,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `resnext101_32x8d` | Image classification | 1x3x224x224 | 1 | [80.15](benchmarks/a1000/resnext101_32x8d-a1000/classify.md) | [142.26](benchmarks/c1200/resnext101_32x8d-c1200/classify.md) |
 | `resnext101_64x4d` | Image classification | 1x3x224x224 | 1 | [82.70](benchmarks/a1000/resnext101_64x4d-a1000/classify.md) | [147.16](benchmarks/c1200/resnext101_64x4d-c1200/classify.md) |
@@ -37,7 +37,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `resnext101_32x8d` | ImageNet-1k val (100 images) | Top-1 / Top-5 (%) | 74.0 / 92.0 | 74.0 / 92.0 | 74.0 / 92.0 |
 | `resnext101_64x4d` | ImageNet-1k val (100 images) | Top-1 / Top-5 (%) | 78.0 / 94.0 | 78.0 / 94.0 | 78.0 / 94.0 |
@@ -48,16 +48,16 @@ INT8 results are measured on the boards; the FP32 reference runs the float ONNX 
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `resnext101_32x8d` | `resnext101_32x8d-a1000` | 85.5 MiB | [1](conversion/configs/a1000/resnext101_32x8d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_32x8d-a1000/classify.md) |
-| C1200 | `resnext101_32x8d` | `resnext101_32x8d-c1200` | 85.5 MiB | [1](conversion/configs/c1200/resnext101_32x8d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_32x8d-c1200/classify.md) |
-| A1000 | `resnext101_64x4d` | `resnext101_64x4d-a1000` | 80.6 MiB | [1](conversion/configs/a1000/resnext101_64x4d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_64x4d-a1000/classify.md) |
-| C1200 | `resnext101_64x4d` | `resnext101_64x4d-c1200` | 80.6 MiB | [1](conversion/configs/c1200/resnext101_64x4d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_64x4d-c1200/classify.md) |
-| A1000 | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v1-a1000/classify.md) |
-| C1200 | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v1-c1200/classify.md) |
-| A1000 | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v2-a1000/classify.md) |
-| C1200 | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v2-c1200/classify.md) |
+| NX-3000-D008-M | `resnext101_32x8d` | `resnext101_32x8d-a1000` | 85.5 MiB | [1](conversion/configs/a1000/resnext101_32x8d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_32x8d-a1000/classify.md) |
+| NX-5000-D016-M | `resnext101_32x8d` | `resnext101_32x8d-c1200` | 85.5 MiB | [1](conversion/configs/c1200/resnext101_32x8d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_32x8d-c1200/classify.md) |
+| NX-3000-D008-M | `resnext101_64x4d` | `resnext101_64x4d-a1000` | 80.6 MiB | [1](conversion/configs/a1000/resnext101_64x4d-a1000/classify.yaml) | [1](benchmarks/a1000/resnext101_64x4d-a1000/classify.md) |
+| NX-5000-D016-M | `resnext101_64x4d` | `resnext101_64x4d-c1200` | 80.6 MiB | [1](conversion/configs/c1200/resnext101_64x4d-c1200/classify.yaml) | [1](benchmarks/c1200/resnext101_64x4d-c1200/classify.md) |
+| NX-3000-D008-M | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v1-a1000/classify.md) |
+| NX-5000-D016-M | `resnext50_32x4d_v1` | `resnext50_32x4d_v1-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v1-c1200/classify.md) |
+| NX-3000-D008-M | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-a1000` | 24.4 MiB | [1](conversion/configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | [1](benchmarks/a1000/resnext50_32x4d_v2-a1000/classify.md) |
+| NX-5000-D016-M | `resnext50_32x4d_v2` | `resnext50_32x4d_v2-c1200` | 24.4 MiB | [1](conversion/configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | [1](benchmarks/c1200/resnext50_32x4d_v2-c1200/classify.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -89,7 +89,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 resnext101_32x8d
 sh tools/run.sh resnext101_32x8d --chip c1200

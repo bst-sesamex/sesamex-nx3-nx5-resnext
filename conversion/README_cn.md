@@ -32,16 +32,16 @@ bstnnx_run --config configs/c1200/resnext101_32x8d-c1200/classify.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `resnext101_32x8d-a1000` | [configs/a1000/resnext101_32x8d-a1000/classify.yaml](configs/a1000/resnext101_32x8d-a1000/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | 是 | 图像 `./calibration_images/resnext101_32x8d` |
-| C1200 | `resnext101_32x8d-c1200` | [configs/c1200/resnext101_32x8d-c1200/classify.yaml](configs/c1200/resnext101_32x8d-c1200/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | 是 | 图像 `./calibration_images/resnext101_32x8d` |
-| A1000 | `resnext101_64x4d-a1000` | [configs/a1000/resnext101_64x4d-a1000/classify.yaml](configs/a1000/resnext101_64x4d-a1000/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | 是 | 图像 `./calibration_images/resnext101_64x4d` |
-| C1200 | `resnext101_64x4d-c1200` | [configs/c1200/resnext101_64x4d-c1200/classify.yaml](configs/c1200/resnext101_64x4d-c1200/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | 是 | 图像 `./calibration_images/resnext101_64x4d` |
-| A1000 | `resnext50_32x4d_v1-a1000` | [configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v1` |
-| C1200 | `resnext50_32x4d_v1-c1200` | [configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v1` |
-| A1000 | `resnext50_32x4d_v2-a1000` | [configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v2` |
-| C1200 | `resnext50_32x4d_v2-c1200` | [configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v2` |
+| NX-3000-D008-M | `resnext101_32x8d-a1000` | [configs/a1000/resnext101_32x8d-a1000/classify.yaml](configs/a1000/resnext101_32x8d-a1000/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | 是 | 图像 `./calibration_images/resnext101_32x8d` |
+| NX-5000-D016-M | `resnext101_32x8d-c1200` | [configs/c1200/resnext101_32x8d-c1200/classify.yaml](configs/c1200/resnext101_32x8d-c1200/classify.yaml) | `./assets/resnext101_32x8d/resnext101_32x8d.onnx` | 是 | 图像 `./calibration_images/resnext101_32x8d` |
+| NX-3000-D008-M | `resnext101_64x4d-a1000` | [configs/a1000/resnext101_64x4d-a1000/classify.yaml](configs/a1000/resnext101_64x4d-a1000/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | 是 | 图像 `./calibration_images/resnext101_64x4d` |
+| NX-5000-D016-M | `resnext101_64x4d-c1200` | [configs/c1200/resnext101_64x4d-c1200/classify.yaml](configs/c1200/resnext101_64x4d-c1200/classify.yaml) | `./assets/resnext101_64x4d/resnext101_64x4d.onnx` | 是 | 图像 `./calibration_images/resnext101_64x4d` |
+| NX-3000-D008-M | `resnext50_32x4d_v1-a1000` | [configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v1-a1000/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v1` |
+| NX-5000-D016-M | `resnext50_32x4d_v1-c1200` | [configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v1-c1200/classify.yaml) | `./assets/resnext50_32x4d_v1/resnext50_32x4d_v1.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v1` |
+| NX-3000-D008-M | `resnext50_32x4d_v2-a1000` | [configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml](configs/a1000/resnext50_32x4d_v2-a1000/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v2` |
+| NX-5000-D016-M | `resnext50_32x4d_v2-c1200` | [configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml](configs/c1200/resnext50_32x4d_v2-c1200/classify.yaml) | `./assets/resnext50_32x4d_v2/resnext50_32x4d_v2.onnx` | 是 | 图像 `./calibration_images/resnext50_32x4d_v2` |
 
 ## 输入格式
 
